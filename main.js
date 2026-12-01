@@ -593,3 +593,49 @@ if (window.navigation) {
 window.addEventListener("pageshow", (event) => {
   if (event.persisted) releaseDownload();
 });
+
+const videoModal = document.querySelector("#video-modal");
+const videoTitle = document.querySelector("#video-modal-title");
+const videoYt = document.querySelector("#video-modal-yt");
+const videoFrame = document.querySelector("#video-modal-frame");
+const videoClose = document.querySelector("#video-modal-close");
+let videoTrigger = null;
+
+function openVideoModal(trigger) {
+  if (!videoModal || !videoFrame) return;
+  const videoId = trigger.dataset.videoId;
+  if (!videoId) return;
+  videoTrigger = trigger;
+  videoTitle.textContent = trigger.dataset.videoTitle || "Software Demo";
+  videoYt.href = trigger.dataset.videoUrl || `https://youtu.be/${videoId}`;
+  videoFrame.src = `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
+  videoModal.hidden = false;
+  document.documentElement.classList.add("video-open");
+  if (videoClose) videoClose.focus();
+}
+
+function closeVideoModal() {
+  if (!videoModal || videoModal.hidden) return;
+  videoModal.hidden = true;
+  document.documentElement.classList.remove("video-open");
+  if (videoFrame) videoFrame.removeAttribute("src");
+  if (videoTrigger && videoTrigger.isConnected) videoTrigger.focus();
+  videoTrigger = null;
+}
+
+if (videoModal) {
+  document.querySelectorAll("[data-video-id]").forEach((trigger) => {
+    trigger.addEventListener("click", () => openVideoModal(trigger));
+  });
+
+  if (videoClose) videoClose.addEventListener("click", closeVideoModal);
+  videoModal.querySelectorAll("[data-video-close]").forEach((el) => {
+    el.addEventListener("click", closeVideoModal);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !videoModal.hidden) {
+      closeVideoModal();
+    }
+  });
+}
