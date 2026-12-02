@@ -820,7 +820,7 @@ h1 {
 
 .demo-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 28px;
 }
 
@@ -919,7 +919,7 @@ h1 {
 }
 
 .demo-actions .btn {
-  flex: 1 1 160px;
+  flex: 1 1 140px;
 }
 
 html.video-open {
@@ -1175,7 +1175,6 @@ html.video-open {
   .section-head,
   .review-board,
   .product-grid,
-  .demo-grid,
   .contact-grid,
   .steps,
   .footer-bar {
